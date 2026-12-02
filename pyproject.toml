@@ -54,6 +54,10 @@ path = "home/__init__.py"
 [tool.hatch.build.targets.wheel]
 packages = ["home"]
 
+# Enable return-type inference in ty type checker
+[tool.ty.analysis]
+return-type-inference = "always"
+
 [tool.bumpver]
 current_version = "v26.11.3"
 version_pattern = "v0Y.0M.PATCH[PYTAGNUM]"

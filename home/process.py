@@ -586,19 +586,24 @@ class ProgressBarWidget(ipw.VBox):
 
     def update(self):
         """Update the bar."""
-        if self.process is None:
+        current_state = self.current_state
+        if current_state is None:
+            self.progress_bar.value = 0
+            self.state.value = ""
             return
-        self.progress_bar.value = self.correspondance[self.current_state]
-        if self.current_state == "finished":
+
+        self.progress_bar.value = self.correspondance[current_state]
+
+        if current_state == "finished":
             self.progress_bar.bar_style = "success"
-        elif self.current_state in ["killed", "excepted"]:
+        elif current_state in ["killed", "excepted"]:
             self.progress_bar.bar_style = "danger"
         else:
             self.progress_bar.bar_style = "info"
-        self.state.value = self.current_state.capitalize()
+        self.state.value = current_state.capitalize()
 
     @property
-    def current_state(self):
+    def current_state(self) -> str | None:
         if self.process is None or self.process.process_state is None:
             return None
         return self.process.process_state.value
