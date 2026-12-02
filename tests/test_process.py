@@ -21,7 +21,7 @@ def capture_display(monkeypatch):
 def test_render_node_preview_uses_awb_when_available(monkeypatch):
     node = orm.Int(1)
     module = types.ModuleType("aiidalab_widgets_base")
-    module.viewer = lambda _: "mock-viewer"  # ty: ignore[unresolved-attribute]
+    module.viewer = lambda _: "mock-viewer"  # ty: ignore[missing-attribute]
 
     monkeypatch.setitem(sys.modules, "aiidalab_widgets_base", module)
 
@@ -102,7 +102,9 @@ def test_process_call_stack_widget(multiply_add_completed_workchain):
 
 
 def test_progress_bar_widget(multiply_add_completed_workchain):
-    home_process.ProgressBarWidget()
+    widget = home_process.ProgressBarWidget()
+    assert widget.state.value == ""
+    assert widget.progress_bar.value == 0
 
     widget = home_process.ProgressBarWidget(process=multiply_add_completed_workchain)
     widget.update()
@@ -110,6 +112,13 @@ def test_progress_bar_widget(multiply_add_completed_workchain):
         widget.state.value
         == multiply_add_completed_workchain.process_state.value.capitalize()
     )
+    assert widget.progress_bar.value == widget.progress_bar.max
+
+    # Resetting the process clears the widget
+    widget.process = None
+    widget.update()
+    assert widget.state.value == ""
+    assert widget.progress_bar.value == 0
 
 
 def test_calcjob_output_widget(generate_calc_job_node):

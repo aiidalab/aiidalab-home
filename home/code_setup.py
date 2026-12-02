@@ -30,7 +30,7 @@ def fetch_code_data():
     codes: list[orm.Code] = orm.Code.collection.all()  # ty: ignore[invalid-assignment]
     return [
         {
-            "Full label": f"{code.label}@{code.computer.label}",  # ty: ignore[unresolved-attribute]
+            "Full label": f"{code.label}@{code.computer.label}",  # ty: ignore[missing-union-attribute]
             "Executable path": code.get_executable().as_posix(),
             "Hide": code.is_hidden,
         }
@@ -61,7 +61,7 @@ def create_row(row, on_checkbox_change):
         tooltip="Check to hide this code in code selection widgets",
         layout=ipw.Layout(width="fit-content", margin="2px 2px 2px 15px"),
     )
-    hide_checkbox.full_label = row["Full label"]  # ty: ignore[unresolved-attribute]
+    hide_checkbox.full_label = row["Full label"]  # ty: ignore[missing-attribute]
     hide_checkbox.observe(on_checkbox_change, names="value")
     table_row = ipw.HBox(
         children=[
@@ -149,7 +149,7 @@ def create_paginated_table(data: list[dict]):
 
     def unhide_all_codes():
         for code in orm.Code.collection.all():
-            full_label = f"{code.label}@{code.computer.label}"  # ty: ignore[unresolved-attribute]
+            full_label = f"{code.label}@{code.computer.label}"  # ty: ignore[missing-union-attribute]
             update_code_visibility(full_label, False)
 
     def generate_page_buttons(total_pages):
@@ -193,7 +193,7 @@ def create_paginated_table(data: list[dict]):
 
         rpg = CONFIG["rows_per_page"]
         total_pages = (len(visible_data) + rpg - 1) // rpg
-        current_page.max = max(total_pages, 1)  # ty: ignore[unresolved-attribute]
+        current_page.max = max(total_pages, 1)  # ty: ignore[missing-attribute]
 
         if total_pages == 0:
             current_page.value = 1
